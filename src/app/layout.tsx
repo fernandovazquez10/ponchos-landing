@@ -42,7 +42,7 @@ export default function RootLayout({
       lang="es"
       className={`${playfairDisplay.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-body bg-brand-cream text-dark-navy">
+      <body className="min-h-full flex flex-col font-body bg-white text-dark-navy">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
