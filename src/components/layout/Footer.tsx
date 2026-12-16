@@ -24,10 +24,10 @@ const socialLinks: SocialLink[] = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-blue-deep px-6 py-12 text-brand-cream">
+    <footer className="bg-brand-blue px-6 py-12 text-brand-cream">
       <div className="mx-auto grid max-w-7xl items-center gap-10 text-center md:grid-cols-3">
         <div className="flex flex-col items-center gap-3">
-          <p className="text-sm text-brand-cream/60">
+          <p className="text-sm text-brand-cream">
             &copy; {new Date().getFullYear()} Ponchos Tech.<br></br>Todos los derechos
             reservados.
           </p>
@@ -43,7 +43,7 @@ export default function Footer() {
                 <a
                   href={href}
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-blue-deep"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-blue"
                 >
                   <Icon className="h-5 w-5" aria-hidden />
                 </a>
@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <p className="flex items-center gap-1.5 font-body text-sm text-brand-cream/80">
+          <p className="flex items-center gap-1.5 font-body text-sm text-brand-cream">
             Made with
             <LuHeart className="h-4 w-4 fill-white text-white" aria-hidden />
           </p>

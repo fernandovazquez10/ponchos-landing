@@ -248,4 +248,11 @@ equipo → entonces Opción B.
 
 ## Estado
 
-Decisiones de teoría; nada implementado. Pendiente de confirmar antes de ejecutar.
+Decisiones de teoría. La landing ya tiene una primera implementación de UI (estructura,
+secciones, formulario de contacto sin backend y maqueta del chatbot). Ver el detalle en
+`landing-implementacion.md`.
+
+Lo que sigue pendiente de las decisiones de este documento:
+- Infra: migración a Postgres/RDS, Route 53, despliegue en EC2 con Docker.
+- Formulario → endpoint `Lead` de Django (hoy el form valida en cliente pero no envía).
+- Chatbot funcional (Bedrock/Anthropic + SSE + function calling); hoy solo existe la UI.

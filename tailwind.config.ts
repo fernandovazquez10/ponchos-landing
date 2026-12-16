@@ -9,10 +9,10 @@ const config: Config = {
         'brand-teal': '#4DB8B8',
         'brand-orange': '#F4873A',
         // Azul tech — acento principal de la landing (CTAs, enlaces, detalles)
-        'brand-blue': '#2563EB',
-        'brand-blue-dark': '#1E40AF',
-        'brand-blue-deep': '#1E3A8A',
-        'brand-blue-soft': '#EFF4FF',
+        'brand-blue': '#008CBB',
+        'brand-blue-dark': '#006A8E',
+        'brand-blue-deep': '#004A63',
+        'brand-blue-soft': '#EBF7FB',
         // Fondos y texto — uso principal
         'brand-cream': '#FAFAF0',
         'dark-navy': '#1A1A2E',

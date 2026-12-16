@@ -1,3 +1,5 @@
+import FadeImage from "../ui/FadeImage";
+
 export default function Hero() {
   return (
     <section
@@ -33,8 +35,16 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-dashed border-brand-blue/30 bg-white/60 font-body text-sm text-neutral-500">
-          Espacio para imagen
+        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl  font-body text-sm text-neutral-500">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl ">
+            <FadeImage
+              src="/hero-logo.png"
+              alt="Ponchos Tech, software a la medida"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-contain"
+            />
+          </div>
         </div>
       </div>
     </section>

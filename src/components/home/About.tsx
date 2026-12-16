@@ -1,3 +1,5 @@
+import FadeImage from "@/components/ui/FadeImage";
+
 interface Value {
   title: string;
   description: string;
@@ -25,8 +27,14 @@ export default function About() {
   return (
     <section id="nosotros" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-        <div className="flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-brand-blue/30 bg-brand-blue-soft/50 font-body text-sm text-neutral-500">
-          Espacio para imagen
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+          <FadeImage
+            src="/about-image.png"
+            alt="Ponchos Tech, software a la medida"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-contain"
+          />
         </div>
 
         <div className="flex flex-col gap-6">
