@@ -18,9 +18,9 @@ export default function Header() {
           <Image
             src="/logo.svg"
             alt="Ponchos Tech"
-            width={132}
+            width={89}
             height={32}
-            priority
+            loading="eager"
             className="h-8 w-auto"
           />
         </a>

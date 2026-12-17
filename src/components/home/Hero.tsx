@@ -41,6 +41,7 @@ export default function Hero() {
               src="/hero-logo.png"
               alt="Ponchos Tech, software a la medida"
               fill
+              loading="eager"
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-contain"
             />

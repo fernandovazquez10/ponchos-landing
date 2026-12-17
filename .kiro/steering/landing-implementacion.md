@@ -40,7 +40,7 @@ Fondo base del sitio: blanco.
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # Header + main + Footer + ChatWidget; fuentes y metadata
+│   ├── layout.tsx        # Header + main + Footer; fuentes y metadata
 │   ├── page.tsx          # Ensambla las secciones de la single-page
 │   └── globals.css       # @import tailwind + @config + scroll-behavior smooth
 ├── components/
@@ -87,9 +87,11 @@ src/
 - **Validación propia en cliente**, sin la validación nativa del navegador (`noValidate`
   en el form). Campos inválidos o faltantes muestran borde rojo y mensaje en español
   debajo; el error se limpia al corregir el campo.
-  - Obligatorios: nombre, correo (con formato), mensaje. Opcional: empresa.
+  - Obligatorios: nombre, correo (con formato), teléfono (válido para el país elegido),
+    mensaje. Opcional: empresa.
 - Accesibilidad: `aria-invalid` y `aria-describedby` enlazan cada input con su mensaje.
-- **No persiste datos**: `handleSubmit` solo valida; aún no llama a ningún endpoint.
+- **Envío**: manda el lead al CRM con un token de Turnstile. Contrato y
+  pasos en `plan-formulario-contacto.md`.
 
 ### Footer (`Footer.tsx`)
 
@@ -101,16 +103,17 @@ src/
 
 ### Widget de chat (`ChatWidget.tsx`)
 
+- **Oculto por ahora**: el componente se conserva, pero no se monta. Para mostrarlo, importar
+  `ChatWidget` en `layout.tsx` y ponerlo después de `<Footer />`.
 - Client Component. FAB fijo abajo a la derecha (`fixed bottom-6 right-6`, `z-50`) que
   abre/cierra un panel de chat.
 - Panel con header de marca, mensaje de bienvenida de ejemplo y barra de entrada.
 - **Maqueta visual**: input y botón de enviar deshabilitados; el form previene el submit.
   Base para integrar el chatbot (Fase 1 del steering: bot propio en web).
-- Montado en el layout, aparece en toda la landing.
+- Pensado para montarse en el layout y aparecer en toda la landing.
 
 ## Pendientes
 
-- Conectar el formulario de contacto al endpoint `Lead` de Django.
 - Conectar el chatbot (Bedrock/Anthropic + SSE + function calling).
 - Imágenes reales en los placeholders (hero, nosotros, íconos de producto, avatares).
 - URLs reales de redes sociales en el footer.
