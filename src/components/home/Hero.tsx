@@ -35,7 +35,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl  font-body text-sm text-neutral-500">
+        {/* Con una sola columna, el logo va antes del texto y sin crecer de más. */}
+        <div className="order-first mx-auto flex aspect-[4/3] w-full max-w-sm items-center justify-center rounded-2xl font-body text-sm text-neutral-500 md:order-none md:max-w-none">
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl ">
             <FadeImage
               src="/hero-logo.png"
