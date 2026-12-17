@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Sitio estático: Cloudflare solo publica el resultado de `next build`.
+  "name": "ponchos-landing",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

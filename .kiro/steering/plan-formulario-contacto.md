@@ -176,14 +176,17 @@ Los nombres del panel pueden variar un poco.
    - **Site key** → variable de la landing.
    - **Secret key** → `.env` de Django. Nunca en la landing ni en git.
 
-### Despliegue de la landing (Pages)
+### Despliegue de la landing (Workers, archivos estáticos)
 
-1. **Workers & Pages** → **Create application** → Pages → importar el repositorio.
-2. Preset **Next.js (Static HTML Export)**: comando `npx next build`, salida `out`.
-3. Agregar las dos variables `NEXT_PUBLIC_*` en producción **antes** de construir.
-4. Conectar el dominio `www.ponchos.tech`.
-5. Los despliegues de vista previa usan otro dominio: ahí el formulario no funcionará
-   con la clave real ni con el CORS de producción.
+`wrangler.jsonc` indica que solo se publica `out/`. Sin ese archivo, Cloudflare intenta
+adaptar el proyecto como app de Next con servidor (OpenNext) y el despliegue falla.
+
+1. Proyecto de Workers conectado al repositorio. Build: `npm run build`. Deploy:
+   `npx wrangler deploy`.
+2. Definir las dos variables `NEXT_PUBLIC_*` como variables **de build**, no de ejecución.
+3. Conectar los dominios `www.ponchos.tech` y `ponchos.tech` como Custom Domain.
+4. La dirección `workers.dev` es otro dominio: ahí el formulario no funciona con la clave
+   real ni con el CORS de producción.
 
 ### Límite de peticiones
 
@@ -225,4 +228,4 @@ que nadie evite la regla, el servidor no debe aceptar tráfico directo desde int
 - [Validación en servidor](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Claves de prueba](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
 - [Límites de peticiones](https://developers.cloudflare.com/waf/rate-limiting-rules/)
-- [Next.js estático en Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
+- [Archivos estáticos en Workers](https://developers.cloudflare.com/workers/static-assets/)
